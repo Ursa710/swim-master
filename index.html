@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SwimMaster Pro - 專業游泳教學管理系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Quicksand', 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #8e9c91; 
+        }
+        .font-serif-tc {
+            font-family: 'Noto Serif TC', serif;
+        }
+
+        /* 更深邃的莫蘭迪水域背景 */
+        .immersive-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -4;
+            background: linear-gradient(180deg, #abbab0 0%, #8e9c91 50%, #6b7a6d 100%);
+        }
+
+        /* 強化陽光穿透效果 (針對深背景優化) */
+        .god-rays {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: repeating-linear-gradient(
+                75deg,
+                rgba(255, 255, 255, 0.4) 0%,
+                rgba(255, 255, 255, 0.05) 5%,
+                transparent 15%,
+                transparent 30%
+            );
+            filter: blur(80px);
+            animation: rays-move 20s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes rays-move {
+            0% { opacity: 0.2; transform: translateX(-20%) scale(1.2); }
+            100% { opacity: 0.5; transform: translateX(20%) scale(1.1); }
+        }
+        
+        /* 焦散效果強化 */
+        .caustics-layer {
+            position: fixed;
+            top: -15%;
+            left: -15%;
+            width: 130%;
+            height: 130%;
+            z-index: -2;
+            background-image: url('https://images.unsplash.com/photo-1518110204739-178657682662?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            opacity: 0.3;
+            animation: swim-caustics 45s infinite linear;
+        }
+
+        @keyframes swim-caustics {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-5%, 5%) scale(1.1); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .vignette {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle, transparent 20%, rgba(30, 46, 37, 0.3) 100%);
+            pointer-events: none;
+        }
+
+        /* 氣泡系統 */
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: float-up 15s infinite ease-in;
+            box-shadow: inset -1px -1px 3px rgba(255,255,255,0.6), inset 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        @keyframes float-up {
+            0% { transform: translateY(110vh) translateX(0) scale(0.3); opacity: 0; }
+            20% { opacity: 0.6; }
+            100% { transform: translateY(-20vh) translateX(60px) scale(1.4); opacity: 0; }
+        }
+
+        /* 精緻標籤樣式 */
+        .tag-embossed {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(12px);
+            border-radius: 100px;
+            padding: 8px 24px;
+            color: white;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.5em;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 20px rgba(0,0,0,0.1), -2px -2px 10px rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.4s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .tag-embossed:hover {
+            transform: translateY(-2px);
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        .hover-lift {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 45px 90px -25px rgba(0,0,0,0.25);
+        }
+        
+        .rounded-bubble {
+            border-radius: 5rem;
+        }
+
+        /* 深墨綠色波光標題 (加深顏色以在綠色背景中清晰) */
+        .text-shimmer {
+            background: linear-gradient(120deg, #1a2e24 0%, #2d4a3e 30%, #1a2e24 60%, #3a5244 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer-text 8s infinite linear;
+        }
+
+        @keyframes shimmer-text {
+            to { background-position: 200% center; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="text-[#f0f4f1]">
+    <!-- 背景層級 -->
+    <div class="immersive-bg"></div>
+    <div class="god-rays"></div>
+    <div class="caustics-layer"></div>
+    <div class="vignette"></div>
+    
+    <!-- 氣泡生成 -->
+    <script>
+        for (let i = 0; i < 20; i++) {
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            const size = Math.random() * 35 + 5;
+            b.style.width = size + 'px';
+            b.style.height = size + 'px';
+            b.style.left = Math.random() * 100 + '%';
+            b.style.animationDelay = Math.random() * 25 + 's';
+            b.style.animationDuration = (Math.random() * 12 + 10) + 's';
+            document.body.appendChild(b);
+        }
+    </script>
+    
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
